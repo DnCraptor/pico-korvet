@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rh1tech/frank-firmware/main/schema/firmware.schema.json",
+  "schema": 1,
+  "slug": "pico-korvet",
+  "name": "Korvet",
+  "category": "computer",
+  "authors": [
+    "DnCraptor",
+    "Viktor Pykhonin"
+  ],
+  "psram": "optional",
+  "audio": [
+    "I2S",
+    "PWM"
+  ],
+  "text": {
+    "en": {
+      "excerpt": "Korvet (PK8020), a Soviet school and home computer: built-in BASIC, CP/M from floppy images, snapshots.",
+      "summary": "An emulator of the Korvet (PK8020), a Soviet computer, based on Emu80 v4 by Viktor Pykhonin. Its ROM is built in: without a disk it starts BASIC, with a disk image in drive A it boots the system from it.",
+      "highlights": [
+        "Two floppy drives (.kdi, .fdd); CP/M starts from drive A after a reset.",
+        "Built-in BASIC with tape files (.cas).",
+        "Twelve snapshot slots.",
+        "QWERTY, JCUKEN and smart keyboard layouts.",
+        "HDMI, VGA, composite PAL/NTSC or RGB, depending on the board and the file.",
+        "PS/2 and USB keyboards, NES gamepad.",
+        "PSRAM is optional: without it the firmware uses a swap file on the SD card."
+      ]
+    },
+    "ru": {
+      "excerpt": "Корвет (ПК8020): встроенный Бейсик, CP/M с образов дискет, снимки состояния.",
+      "summary": "Эмулятор советского компьютера Корвет (ПК8020) на основе Emu80 v4 Виктора Пыхонина. Штатное ПЗУ встроено: без диска запускается Бейсик, с образом в дисководе A система загружается с него.",
+      "highlights": [
+        "Два дисковода (.kdi, .fdd); CP/M загружается с диска A после сброса.",
+        "Встроенный Бейсик с магнитофонными файлами (.cas).",
+        "Двенадцать ячеек снимков состояния.",
+        "Раскладки QWERTY, ЙЦУКЕН и «умная».",
+        "HDMI, VGA, композит PAL/NTSC или RGB, смотря какая плата и какой файл.",
+        "Клавиатуры PS/2 и USB, геймпад NES.",
+        "PSRAM не обязательна: без неё используется файл подкачки на SD-карте."
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "pico-korvet",
+      "title": "Korvet PK8020 (Murmulator)",
+      "description": "Korvet (PK8020), a Soviet computer. Built-in BASIC, CP/M from .kdi and .fdd images on the SD card, snapshots.",
+      "controls": "Alt: menu, Alt+A: disk in drive A, F11: full reset, Alt+F11: quick reset.",
+      "launcher": false
+    }
+  ],
+  "files": [
+    {
+      "match": "*-korvet-*",
+      "variant": ""
+    },
+    {
+      "match": "*-TV-SOFT-PAL-*",
+      "variant": "PAL"
+    },
+    {
+      "match": "*-TV-SOFT-NTSC-*",
+      "variant": "NTSC"
+    },
+    {
+      "match": "*-TV-RGB-*",
+      "video": "RGB"
+    }
+  ]
+}
