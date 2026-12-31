@@ -4,8 +4,7 @@
 микроконтроллере RP2040 (Raspberry Pi Pico) и RP2350 (Raspberry Pi Pico 2).
 
 Поддерживается только сборка из корневого `CMakeLists.txt` через Pico SDK/CMake.
-Техническое задание и журнал работ — в `vector06c_refactoring_plan.md`
-(историческое имя файла сохранено с момента старта порта).
+История версий — в [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -46,9 +45,9 @@
 
 **Примеры разбора имени:**
 
-- `m1p2-korvet-400-HDMI-DVI-0.6.2.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, цифровой HDMI/DVI
-- `m2p2-korvet-440-TV-SOFT-PAL-0.6.2.uf2` — Murmulator 2.0, Pico 2 (RP2350), 440 МГц, программный композит PAL
-- `m1p2-korvet-440-TV-SOFT-NTSC-0.6.2.uf2` — Murmulator 1.x, Pico 2 (RP2350), 440 МГц, программный композит NTSC
+- `m1p2-korvet-400-HDMI-DVI-0.7.3.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, цифровой HDMI/DVI
+- `m2p2-korvet-400-TV-SOFT-PAL-0.7.3.uf2` — Murmulator 2.0, Pico 2 (RP2350), 400 МГц, программный композит PAL
+- `m1p2-korvet-400-TV-SOFT-NTSC-0.7.3.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, программный композит NTSC
 
 ### Что выбрать под свой монитор
 
@@ -202,6 +201,34 @@
   `pimoroni-pico-dv`, `waveshare_rp2350_pizero`.
 
 Готовый `.uf2` появляется в каталоге сборки (bin) под именем по схеме выше.
+
+---
+
+## Builds
+
+Имя файла: `<плата>p2-korvet-<МГц>-[I2S-|PWM-]<видео>-<версия>.uf2`.
+
+| Префикс | Плата | Чип | Видео | Звук |
+|---|---|---|---|---|
+| `m1p2`, `m2p2` | Murmulator 1.x, 2.0 | RP2350 | `HDMI-DVI`, `VGA`, `TV-SOFT-PAL`, `TV-SOFT-NTSC`, `TV-RGB` | I2S или PWM, определяется при старте |
+| `PCp2` | Olimex PICO-PC | RP2350 | `HDMI-DVI` | PWM |
+| `DVp2` | Pimoroni Pico DV | RP2350 | `HDMI-DVI` | I2S |
+| `z0p2` | Waveshare PiZero | RP2350 | `HDMI-DVI` | I2S или PWM, определяется при старте |
+
+Для плат со звуком «определяется при старте» файл один: при запуске прошивка сама проверяет,
+подключён ли I2S-ЦАП (TDA1387), и без него выводит звук через PWM. В `HDMI-DVI` на RP2350 звук
+идёт и по самому HDMI.
+
+## TODO
+
+В релизах нет:
+
+- **RP2040 с `VGA`, `TV-SOFT-PAL`, `TV-SOFT-NTSC`.** Не собирается: `src/Korvet.cpp:731`, в вызов
+  `graphics_set_korvet_source` передаются аргументы не того типа.
+- **RP2040 с `HDMI-DVI` и `TV-RGB`.** Собирается, но ни разу не выпускалось и не проверялось. С `HDMI-DVI`
+  занято 87 % RAM.
+- **TFT (`TFT`, `ILI9341`) и старый драйвер HDMI (`HDMI`), все платы.** Не собирается: в `drivers/st7789/st7789.c`
+  и `drivers/hdmi/hdmi.c` нет функций сдвига картинки, которые вызывает `src/Main.cpp:692`.
 
 ---
 
