@@ -13,6 +13,11 @@
     "I2S",
     "PWM"
   ],
+  "screenshots": [
+    "screens/1.png",
+    "screens/2.png",
+    "screens/3.png"
+  ],
   "text": {
     "en": {
       "excerpt": "Korvet (PK8020), a Soviet school and home computer: built-in BASIC, CP/M from floppy images, snapshots.",
