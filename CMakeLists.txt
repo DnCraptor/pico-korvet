@@ -206,6 +206,9 @@ endif ()
 # performance:
 target_compile_options(${PROJECT_NAME} PRIVATE
     -O3 -ffunction-sections -fdata-sections
+    # Обработчики вывода видео работают из RAM: циклы в них не должны
+    # превращаться в вызовы memset/memcpy из flash.
+    -fno-tree-loop-distribute-patterns
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>
 )
 target_link_options(${PROJECT_NAME} PRIVATE -Wl,--gc-sections)
