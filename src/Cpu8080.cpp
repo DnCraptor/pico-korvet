@@ -463,9 +463,14 @@ int __not_in_flash_func(Cpu8080::i8080_execute)(int opcode) {
 
         case 0x22:            /* shld addr */
             cpu_cycles = 16;
-            WR_WORD(RD_WORD(PC), HL);
+        {
+            // PC сдвигается до записи: запись в контроллер прерываний
+            // может сразу вызвать обработчик
+            const uint16_t addr = RD_WORD(PC);
             PC += 2;
+            WR_WORD(addr, HL);
             break;
+        }
 
         case 0x23:            /* inx h */
             cpu_cycles = 5;
@@ -547,9 +552,14 @@ int __not_in_flash_func(Cpu8080::i8080_execute)(int opcode) {
 
         case 0x32:            /* sta addr */
             cpu_cycles = 13;
-            WR_BYTE(RD_WORD(PC), A);
+        {
+            // PC сдвигается до записи: запись в контроллер прерываний
+            // может сразу вызвать обработчик
+            const uint16_t addr = RD_WORD(PC);
             PC += 2;
+            WR_BYTE(addr, A);
             break;
+        }
 
         case 0x33:            /* inx sp */
             cpu_cycles = 5;
@@ -881,7 +891,7 @@ int __not_in_flash_func(Cpu8080::i8080_execute)(int opcode) {
             break;
 
         case 0x76:            /* hlt */
-            cpu_cycles = 4;
+            cpu_cycles = 7;
             PC--;
             if (m_debugOnHalt)
                 g_emulation->debugRequest(this);

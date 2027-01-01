@@ -31,6 +31,8 @@ void Pic8259::writeByte(int addr, uint8_t value)
     if (!m_curIcwIndex) {
         if (addr) {
             m_imr = value;
+            if (m_inte && (m_irr & ~m_imr))
+                serviceInt();
         } else if (value & 0x10) {
             m_curInServiceLevel = 8;
             m_curRequestLevel = 8;

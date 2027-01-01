@@ -402,8 +402,9 @@ void __not_in_flash_func(KorvetRenderer::operate)()
     m_curClock += m_ticksPerPixel * 768 * 312;
     m_lineOffsetIsLatched = false;
     renderFrame();
-    m_machine->int4(true);
+    // Запрос остаётся в контроллере прерываний, пока его не обслужат
     m_machine->int4(false);
+    m_machine->int4(true);
     m_machine->vrtc(true);
     m_lastColor = 0;
 }
@@ -1092,8 +1093,6 @@ void KorvetKeyboard::resetKeys()
         m_keys1[i] = 0;
     for (int i = 0; i < 3; ++i)
         m_keys2[i] = 0;
-    m_mask1 = 0;
-    m_mask2 = 0;
 }
 
 
@@ -1404,6 +1403,7 @@ void KorvetPpi8255Circuit2::setPortC(uint8_t value)
     static const int covoxValues[4] = {-7, 0, 0, 7};
     if (m_covox)
         m_covox->setValue(covoxValues[value & 3]);
+    m_machine->tapeOut((value & 3) == 3);
     if (m_pitSoundSource)
         m_pitSoundSource->setGate((value & 0x08) != 0);
 
