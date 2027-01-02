@@ -45,9 +45,9 @@
 
 **Примеры разбора имени:**
 
-- `m1p2-korvet-400-HDMI-DVI-0.7.4.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, цифровой HDMI/DVI
-- `m2p2-korvet-400-TV-SOFT-PAL-0.7.4.uf2` — Murmulator 2.0, Pico 2 (RP2350), 400 МГц, программный композит PAL
-- `m1p2-korvet-400-TV-SOFT-NTSC-0.7.4.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, программный композит NTSC
+- `m1p2-korvet-400-HDMI-DVI-0.7.5.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, цифровой HDMI/DVI
+- `m2p2-korvet-400-TV-SOFT-PAL-0.7.5.uf2` — Murmulator 2.0, Pico 2 (RP2350), 400 МГц, программный композит PAL
+- `m1p2-korvet-400-TV-SOFT-NTSC-0.7.5.uf2` — Murmulator 1.x, Pico 2 (RP2350), 400 МГц, программный композит NTSC
 
 ### Что выбрать под свой монитор
 
